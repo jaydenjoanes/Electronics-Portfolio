@@ -4,7 +4,7 @@ Servo tracks light using a voltage divider composed of 2 photoresistors and 2 re
 ## Video
 
 ## Overview
-
+Servo is pointed at a light source using two photoresistors and a proportional controller. The two sensors are mounted either side of a divider, so when the light is off-axis one sensor is shaded more than the other. The difference between their readings is the error signal, and the servo turns to reduce it.
 ## Parts Used
  - Arduino Uno R3
  - 2x Photoresistors
