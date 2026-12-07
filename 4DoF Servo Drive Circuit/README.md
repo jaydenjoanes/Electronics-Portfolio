@@ -53,7 +53,7 @@ The reservoir capacitors (2200µf and 470µf) across the supply as well as the 1
 | Qty | Part | Notes |
 |----:|------|-------|
 | 1 | Servo motor | From Lynxmotion AL5D 4DoF arm (tested on all 5 servos) |
-| 1 | Solderless breadboard | |
+| 1 | Solderless breadboard | - |
 | — | Jumper wire | Red = +5 V, black = 0 V |
 | 1 | Bench power supply | 5 V DC |
 
@@ -67,6 +67,7 @@ The reservoir capacitors (2200µf and 470µf) across the supply as well as the 1
 | Oscillator frequency | 50 Hz (T = 20 ms) |
 | Trigger pulse (T1) | ≥ 0.3 ms |
 | PWM pulse width | ~1–2 ms (1.5 ms centre) |
+
 ## Design Process
 
 ## Technical Challenges
