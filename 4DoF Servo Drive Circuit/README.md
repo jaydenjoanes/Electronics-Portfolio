@@ -31,7 +31,7 @@ The reservoir capacitors (2200µf and 470µf) across the supply as well as the 1
 | 2 | 555 timer IC | NE555 (8-pin DIP) | One astable oscillator, one monostable PWM |
 
 ### Resistors
-| Qty | Ref | Value (resistor bands) | Value (calculated) | Role |
+| Qty | Ref | Value (Expected) | Value (Measured) | Role |
 |----:|-----|-------|------|------|
 | 1 | R1 | 260000 Ω | 279942 Ω |Oscillator charge path (sets HIGH time) |
 | 1 | R2 | 4300 Ω | 4329 Ω | Oscillator charge + discharge path (sets LOW trigger pulse) |
