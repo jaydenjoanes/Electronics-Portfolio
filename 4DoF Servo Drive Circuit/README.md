@@ -3,6 +3,10 @@ Using 2 555 timers for Oscillator, PWM circuits and a Potentiometer to operate a
 
 ## Video
 
+
+https://github.com/user-attachments/assets/f443f943-f408-43b2-bc59-f5fdc368e1d0
+
+
 ## Overview
 <img width="535" height="570" alt="image" src="https://github.com/user-attachments/assets/a8d485c4-7596-4102-b79e-4121c5f978a2" />
 
