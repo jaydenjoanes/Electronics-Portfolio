@@ -3,3 +3,4 @@ This repository serves as my portfolio for electronics work using an Arduino mic
 # Contents - Ordered Chronologically
 ## 1. [Ultrasonic Scanner](https://github.com/jaydenjoanes/Arduino-Portfolio/tree/main/sonic-scanner) - Servo driven radar sweep with live LCD visualisation
 ## 2. [Light-Tracking Servo Mount](https://github.com/jaydenjoanes/Arduino-Portfolio/blob/main/Light%20Tracking%20Servo%20Mount/README.md) - Servo tracks light using photoresistors with a proportional controller
+## 3. 4DoF Servo Drive Circuit for Robotic Arm - Using 2 555 timers and Potentiometer to operate a servo arm
