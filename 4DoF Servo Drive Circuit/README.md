@@ -36,7 +36,7 @@ The reservoir capacitors (2200µf and 470µf) across the supply as well as the 1
 | 1 | R1 | 260000 Ω | 279942 Ω |Oscillator charge path (sets HIGH time) |
 | 1 | R2 | 4300 Ω | 4329 Ω | Oscillator charge + discharge path (sets LOW trigger pulse) |
 | 1 | R3 | 13000 Ω | 13636 Ω | PWM timing resistor (sets pulse width with C2) |
-| 1 | VR1 | 10 kΩ potentiometer | Control voltage to PWM pin 5 (sets servo position) |
+| 1 | VR1 | 10 kΩ potentiometer | N/A | Control voltage to PWM pin 5 (sets servo position) |
 
 ### Capacitors
 | Qty | Ref | Value | Type | Role |
