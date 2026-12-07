@@ -23,7 +23,50 @@ The servo's board compares the pulse width t with its internal feedback pot (its
 The reservoir capacitors (2200µf and 470µf) across the supply as well as the 10µf and 0.1µf capacitors at the servo absorb current spikes which the servo draws preventing rail dips which could cause jittering. 
 
 ## Parts Used
+## Bill of Materials
 
+### Integrated circuits
+| Qty | Part | Value / Type | Role |
+|----:|------|--------------|------|
+| 2 | 555 timer IC | NE555 (8-pin DIP) | One astable oscillator, one monostable PWM |
+
+### Resistors
+**| Qty | Ref | Value (resistor bands) | Value (calculated) | Role |**
+|----:|-----|-------|------|------|
+| 1 | R1 | 260000 Ω | 279942 Ω |Oscillator charge path (sets HIGH time) |
+| 1 | R2 | 4300 Ω | 4329 Ω | Oscillator charge + discharge path (sets LOW trigger pulse) |
+| 1 | R3 | 13000 Ω | 13636 Ω | PWM timing resistor (sets pulse width with C2) |
+| 1 | VR1 | 10 kΩ potentiometer | Control voltage to PWM pin 5 (sets servo position) |
+
+### Capacitors
+| Qty | Ref | Value | Type | Role |
+|----:|-----|-------|------|------|
+| 1 | C1 | 0.1 µF | Ceramic/film | Oscillator timing |
+| 1 | C2 | 0.1 µF | Ceramic/film | PWM timing |
+| 1 | Cx | 0.01 µF | Ceramic | Oscillator pin 5 noise decoupling |
+| 1 | C3 | 2200 µF | Electrolytic | Supply reservoir |
+| 1 | C4 | 470 µF | Electrolytic | Supply reservoir |
+| 1 | C5 | 10 µF | Electrolytic | Servo local decoupling |
+| 1 | C6 | 0.1 µF | Ceramic | Servo high-frequency decoupling |
+
+### Other
+| Qty | Part | Notes |
+|----:|------|-------|
+| 1 | Servo motor | From Lynxmotion AL5D 4DoF arm (tested on all 5 servos) |
+| 1 | Solderless breadboard | |
+| — | Jumper wire | Red = +5 V, black = 0 V |
+| 1 | Bench power supply | 5 V DC |
+
+### Test equipment
+- Oscilloscope (oscillator and PWM output waveforms)
+- Digital multimeter (resistor and supply checks)
+
+### Design targets
+| Parameter | Target |
+|-----------|--------|
+| Oscillator frequency | 50 Hz (T = 20 ms) |
+| Trigger pulse (T1) | ≥ 0.3 ms |
+| PWM pulse width | ~1–2 ms (1.5 ms centre) |
 ## Design Process
 
 ## Technical Challenges
