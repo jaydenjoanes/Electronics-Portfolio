@@ -1,5 +1,5 @@
 # 4DoF Servo Drive Circuit
-Using 2 555 timers for Oscillator, PWM circuits and a Potentiometer to operate a Servo Arm with a Gripper allowing 4DoF.
+Using 2 555 timers for Oscillator, PWM circuits and a Potentiometer to operate a Servo Arm with a Gripper allowing 4DoF as part of a group project for university.
 
 ## Video
 
@@ -30,7 +30,6 @@ The servo's board compares the pulse width t with its internal feedback pot (its
 The reservoir capacitors (2200µf and 470µf) across the supply as well as the 10µf and 0.1µf capacitors at the servo absorb current spikes which the servo draws preventing rail dips which could cause jittering. 
 
 ## Parts Used
-## Bill of Materials
 
 ### Integrated circuits
 | Qty | Part | Value / Type | Role |
