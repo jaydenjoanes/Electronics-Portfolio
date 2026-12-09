@@ -1,5 +1,5 @@
 # 4DoF Servo Drive Circuit
-Using 2 555 timers for Oscillator, PWM circuits and a Potentiometer to operate a Servo Arm with a Gripper allowing 4DoF as part of a group project for university.
+Using 2 555 timers for Oscillator, PWM circuits and a Potentiometer to operate a Servo Arm with a Gripper allowing 4DoF as part of a group project for university. A servo drive circuit like this can be used in various engineering fields e.g. biomedical for surgical procedures requiring precise movements, aerospace where servos are utilised to actuate the control surfaces of UAVs and to hold the commanded position against changing aerodynamic loads or in the manufacturing industry to control the position of industrial robot arms precisely.
 
 ## Video
 
@@ -11,6 +11,7 @@ https://github.com/user-attachments/assets/61f62193-3937-4dbc-9b4b-4f5df854382d
 
 
 ## Overview
+
 <img width="535" height="570" alt="image" src="https://github.com/user-attachments/assets/a8d485c4-7596-4102-b79e-4121c5f978a2" />
 
 The 555 oscillator is an astable circuit meaning it is constantly moving between states allowing it to dictate the period between pulses. In this case it oscillates at a 50Hz frequency giving a 20ms period.
@@ -76,6 +77,23 @@ The reservoir capacitors (2200µf and 470µf) across the supply as well as the 1
 
 ## Design Process
 
+The circuit converts a DC voltage from the potentiometer to 50Hz pulses where the width of the pulse determines the servo angle. Two 555 timers are used: one for the oscillator circuit, dictating the interval at which pulses are received and emitted and one for the PWM which dictates the duration of each pulse. A single 555 timer wouldn't suffice as if width were varied, the frequency changes with it and it can't emit 50Hz pulses whilst timing a 20ms interval so one action would take priority over the other.  
+
+The oscillator is astable meaning it has no constant state and is continuously switching back and forth between states. Pins 2 and 6 are joined to C1 so the chip retriggers itself. C1 charges through R1 and R2 until it reaches 2/3 VCC, after which it discharges through R2 until it falls to 1/3 VCC where the cycle repeats. The discharge has less resistance meaning the output of the oscillator is HIGH for most of the 20ms interval and LOW for a very short time.  
+
+When the oscillator pulses LOW, pin 3 pulls PWM pin 2 below 1/3 VCC setting the internal bistable of the PWM, meaning its output goes HIGH and C2 discharges. Once discharged, C2 recharges through R3 until it reaches threshold voltage where the bistable resets, output goes LOW and C2 is discharged again. 
+
+The potentiometer wiper is wired to PWM pin 5 to set threshold voltage. At higher threshold voltage C2 takes longer to reach threshold so the pulse width increases, (see equation below).  
+```math
+t = R3C2(Vcc\frac{Vcc−Vthr})
+```
+The servo's board compares the pulse width t with its internal feedback pot (its actual position) and drives the servo until the two match. 
+
+The reservoir capacitors (2200µf and 470µf) across the supply as well as the 10µf and 0.1µf capacitors at the servo absorb current spikes which the servo draws preventing rail dips which could cause jittering. 
+
+The two circuits were separated across the breadboard to isolate each one and make them easier to troubleshoot individually. Red wires were used for 5V; black wires were used for GND as a convention. Other colour wires were used for signal to and from other components e.g. capacitors, servo, potentiometer.   
+
+The oscillator circuit was built first as it is simpler to make and test without requiring input from the potentiometer as well as output from the servo. The PWM was then built after confirming the oscillator worked and tested the servo and gripper arm separately using the potentiometer. The oscilloscope was also used on the PWM pin 3 to check the signal. 
 ## Technical Challenges
 
 ## Physical Build
