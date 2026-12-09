@@ -85,7 +85,7 @@ When the oscillator pulses LOW, pin 3 pulls PWM pin 2 below 1/3 VCC setting the 
 
 The potentiometer wiper is wired to PWM pin 5 to set threshold voltage. At higher threshold voltage C2 takes longer to reach threshold so the pulse width increases, (see equation below).  
 ```math
-t = R3C2(Vcc\frac{Vcc−Vthr})
+t = R3C2(\frac{Vcc}{Vcc−Vthr})
 ```
 The servo's board compares the pulse width t with its internal feedback pot (its actual position) and drives the servo until the two match. 
 
