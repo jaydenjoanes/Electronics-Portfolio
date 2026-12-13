@@ -101,13 +101,17 @@ The oscillator circuit was built first as it is simpler to make and test without
 - **Problem:** The servo jittered around a set position even when the potentiometer was still.
 - **Cause:** This occurs due to large current spikes when the servo motor starts moving. These cause dips and noise on the 5V rail, which affects the 555 timers and changes the pulse width.
 - **Fix:** Adding stability capacitors from the reference circuit diagram: 2200 μF and 470 μF reservoirs across the main supply as well as 10 μF and 0.1 μF near the servo power pins. The large capacitors handle slow, deep dips and the 0.1 μF deals with fast, high-frequency jitters.
-- **Result:** The servo moved much more smoothly
+- **Result:** The servo moved much more smoothly.
 
 ### 2. Incorrect wiring
 - **Problem:** In the initial design, the oscillator worked properly however, the PWM was unresponsive. 
-- **Cause:** Incorrect reading of the circuit diagram meant pins 4 and 8 as well as 6 and 7 weren't wired together meaning signal wasn't travelling across the PWM. As well as this, we were given incorrect capacitors C<sub>1</sub> and C<sub>2</sub> compared to the circuit diagram
-- **Fix:** To make troubleshooting easier, the circuits were rebuilt separated across the breadboard one at a time. The oscillator was built first as it is the easier circuit to make and test as it only requires readings from the oscilloscope compared to the PWM which require input from the pot and output from the servo.
-
-## Physical Build
+- **Cause:** Incorrect reading of the circuit diagram meant pins 4 and 8 as well as 6 and 7 weren't wired together meaning signal wasn't travelling across the PWM. As well as this, we were given incorrect capacitors for C<sub>1</sub> and C<sub>2</sub> with much smaller capacitance compared to the circuit diagram.
+- **Fix:** To make troubleshooting easier, the circuits were rebuilt separated across the breadboard and then tested one at a time. The oscillator was built first as it is the easier circuit to make and test as it only requires readings from the oscilloscope compared to the PWM which require input from the pot and output from the servo. Once we also got the correct values for the capacitors, the whole circuit began to work properly.
 
 ## Reflection
+
+Overall, the project was successful despite issues along the way. The two 555 timers worked correctly where the oscillator produces a 50 Hz signal with pulse width of 1-2 ms, controlled by a potentiometer to move the servo arm. Rebuilding and testing the oscillator on its own before remaking the PWM proved to be a good troubleshooting solution allowing root causes issues to be traced more easily. 
+
+The experience helped significantly with learning how to diagnose issues and also resolve them as well as teaching me the importance of double checking components i.e. the capacitors to ensure they have the correct values. It taught me a lot about the internal workings of 555 timers and their background theory, as well as making more complex circuits straight from circuit diagrams as opposed to recreating them from a real life images or renders.
+
+A possible next step would be utilising a microcontroller to operate the arm through software rather than manually.
