@@ -94,7 +94,21 @@ The reservoir capacitors (2200µf and 470µf) across the supply as well as the 1
 The two circuits were separated across the breadboard to isolate each one and make them easier to troubleshoot individually. Red wires were used for 5V; black wires were used for GND as a convention. Other colour wires were used for signal to and from other components e.g. capacitors, servo, potentiometer.   
 
 The oscillator circuit was built first as it is simpler to make and test without requiring input from the potentiometer as well as output from the servo. The PWM was then built after confirming the oscillator worked and tested the servo and gripper arm separately using the potentiometer. The oscilloscope was also used on the PWM pin 3 to check the signal. 
-## Technical Challenges
+
+## Technical Challenges - In order of significance
+
+### 1. Servo Jitters
+- **Problem:** The servo jittered around a set position even when the potentiometer was still.
+- **Cause:** This occurs due to large current spikes when the servo motor starts moving. These cause dips and noise on the 5V rail, which affects the 555 timers and changes the pulse width.
+- **Fix:** Adding stability capacitors from the reference circuit diagram: 2200 μF and 470 μF reservoirs across the main supply as well as 10 μF and 0.1 μF near the servo power pins. The large capacitors handle slow, deep dips and the 0.1 μF deals with fast, high-frequency jitters.
+- **Result:** The servo moved much more smoothly
+
+### 2. Incorrect wiring
+- **Problem:** In the initial design, the oscillator worked properly however, the PWM was unresponsive. 
+- **Cause:** Incorrect reading of the circuit diagram meant pins 4 and 8 as well as 6 and 7 weren't wired together meaning signal wasn't travelling across the PWM. As well as this, we were given incorrect capacitors ```math
+  C_1 ```and ```math
+C_2 ``` compared to the circuit diagram
+- **Fix:** To make troubleshooting easier, the circuits were rebuilt separated across the breadboard one at a time. The oscillator was built first as it is the easier circuit to make and test as it only requires readings from the oscilloscope compared to the PWM which require input from the pot and output from the servo.
 
 ## Physical Build
 
