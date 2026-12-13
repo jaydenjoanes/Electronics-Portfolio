@@ -105,9 +105,7 @@ The oscillator circuit was built first as it is simpler to make and test without
 
 ### 2. Incorrect wiring
 - **Problem:** In the initial design, the oscillator worked properly however, the PWM was unresponsive. 
-- **Cause:** Incorrect reading of the circuit diagram meant pins 4 and 8 as well as 6 and 7 weren't wired together meaning signal wasn't travelling across the PWM. As well as this, we were given incorrect capacitors ```math
-  C_1 ```and ```math
-C_2 ``` compared to the circuit diagram
+- **Cause:** Incorrect reading of the circuit diagram meant pins 4 and 8 as well as 6 and 7 weren't wired together meaning signal wasn't travelling across the PWM. As well as this, we were given incorrect capacitors C<sub>1<\sub> and C<sub>2<\sub> compared to the circuit diagram
 - **Fix:** To make troubleshooting easier, the circuits were rebuilt separated across the breadboard one at a time. The oscillator was built first as it is the easier circuit to make and test as it only requires readings from the oscilloscope compared to the PWM which require input from the pot and output from the servo.
 
 ## Physical Build
